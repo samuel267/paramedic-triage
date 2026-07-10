@@ -142,3 +142,24 @@ For video demonstration assessments, execute the following script to show off th
    * Toggle the internet back on.
    * The listener registers the shift. The banner updates to **Syncing 1/1** (Amber, pulsing).
    * Once complete, the banner shifts back to green **Connected — All records synced** and the local storage queue is fully flushed!
+
+---
+
+## 🔮 Future Improvements & Production Considerations
+
+If scaling this application for production use in active emergency response vehicles, the following enhancements would be prioritised:
+
+1. **Patient Data Encryption at Rest (HIPAA & GDPR Compliance)**
+   * Implement database-level encryption on the SQLite database file using `SQLCipher` (via `expo-sqlite/next` custom configurations) combined with secure key storage in iOS Keychain / Android Keystore using `expo-secure-store`.
+2. **Headless Background Tasks (App Terminated State)**
+   * Configure background job schedulers (such as `expo-task-manager` or native `WorkManager` for Android and `BackgroundTasks` for iOS) to automatically flush the database queue in background states, even if the app has been minimized or terminated by the OS.
+3. **Advanced Offline Conflict Reconciliation**
+   * Introduce record version numbers and server-received timestamps to handle edge cases where multiple paramedics modify the same incident ticket offline, using reconciliation strategies (like Last-Write-Wins or client-side interactive merges).
+4. **Resilient Retry Back-off Strategies**
+   * Replace simple direct retries with an Exponential Back-off jitter algorithm for background uploads, preventing the application from overwhelming the hospital APIs during high-traffic outages or server recovery.
+5. **Sync Telemetry & Logging**
+   * Integrate structured client-side logging (via Sentry or Firebase Performance Monitoring) to report sync health rates, connection transition durations, and upload errors directly to engineering dashboards.
+6. **Production Backend API Integration (NestJS)**
+   * Replace the artificial mock repository client with a fully-integrated production API gateway powered by **NestJS** featuring robust validation pipes, database-backed persistence (e.g., PostgreSQL), and real-time push events via WebSockets to notify central dispatchers immediately.
+
+
