@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
-import { SafeAreaView, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { Provider, useDispatch } from 'react-redux';
 import { store, AppDispatch } from './src/store';
 import { COLORS } from './src/theme/colors';
@@ -34,7 +35,9 @@ function AppContent() {
 export default function App() {
   return (
     <Provider store={store}>
-      <AppContent />
+      <SafeAreaProvider>
+        <AppContent />
+      </SafeAreaProvider>
     </Provider>
   );
 }
@@ -45,3 +48,4 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.background,
   },
 });
+
