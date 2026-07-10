@@ -116,6 +116,30 @@ npm test
 npx jest --verbose
 ```
 
+### 📂 Test Suite & Function Breakdown
+
+Here is a brief explanation of what each test file verifies:
+
+#### 1. `MockApiRepository.test.ts` (Simulated Server Tests)
+* **Purpose**: Verifies that the simulated remote server behaves predictably.
+* **How it works**:
+  * It tests that the API responds successfully under normal conditions.
+  * It verifies that the "Airplane Mode" toggle (`FORCE_FAILURE`) successfully blocks requests and throws errors.
+  * It tests that the 20% random network timeout logic works to make sure we can test retries under noisy connection conditions.
+
+#### 2. `DatabaseService.test.ts` (Local Storage Layer Tests)
+* **Purpose**: Verifies that patient data is correctly and safely saved to the device’s physical storage.
+* **How it works**:
+  * **Web Tests**: Ensures that when running on the web, records are safely saved and read using `localStorage`.
+  * **Native Mobile Tests**: Mocks `expo-sqlite` to verify that the app builds and runs SQL commands (`INSERT`, `SELECT`, `UPDATE`) with the correct columns and parameters.
+
+#### 3. `SyncQueueService.test.ts` (The Sync Engine Tests)
+* **Purpose**: Tests the core offline-first logic—this is the most critical part of the assessment.
+* **How it works**:
+  * **Enqueue**: Verifies that clicking submit saves the record locally first before doing anything else.
+  * **Graceful Failure**: Verifies that if one record fails to upload (due to a timeout), it doesn't block the next records in the queue.
+  * **Deduplication Guard**: Verifies that if multiple sync requests occur at once, a lock (`isSyncing = true`) prevents duplicate submissions of the same record to the server.
+
 ---
 
 ## 📹 60-Second Demo Guide
