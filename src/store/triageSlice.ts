@@ -1,5 +1,4 @@
 import { createSlice, createAsyncThunk, PayloadAction } from '@reduxjs/toolkit';
-import { v4 as uuidv4 } from 'uuid';
 import { TriageRecord, TriageFormData, TriageStatus, SyncStatus } from '../types/triage.types';
 import { SyncQueueService } from '../services/SyncQueueService';
 import { DatabaseService } from '../services/DatabaseService';
@@ -9,6 +8,11 @@ import {
   setSyncProgress,
   syncCompleted,
 } from './connectivitySlice';
+
+// Custom platform-safe ID generator (replaces crypto-dependent uuidv4 in React Native)
+const generateId = (): string => {
+  return 'rec_' + Date.now().toString(36) + '_' + Math.random().toString(36).substring(2, 9);
+};
 
 interface TriageState {
   records: TriageRecord[];
@@ -40,7 +44,7 @@ export const submitTriage = createAsyncThunk(
     { dispatch }
   ) => {
     const record: TriageRecord = {
-      id: uuidv4(),
+      id: generateId(),
       patientName: formData.patientName.trim(),
       conditionDescription: formData.conditionDescription.trim(),
       priorityLevel: formData.priorityLevel,
