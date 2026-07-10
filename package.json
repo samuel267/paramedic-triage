@@ -3,20 +3,50 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@expo/metro-runtime": "~57.0.3",
+    "@react-native-community/netinfo": "12.0.1",
+    "@reduxjs/toolkit": "^2.12.0",
     "expo": "~57.0.4",
+    "expo-sqlite": "~57.0.0",
     "expo-status-bar": "~57.0.0",
     "react": "19.2.3",
-    "react-native": "0.86.0"
+    "react-dom": "19.2.3",
+    "react-native": "0.86.0",
+    "react-native-web": "^0.21.2",
+    "react-redux": "^9.3.0",
+    "uuid": "^14.0.1"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "@types/uuid": "^10.0.0",
+    "jest-expo": "^57.0.1",
     "typescript": "~6.0.3"
   },
   "scripts": {
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "test": "jest"
+  },
+  "jest": {
+    "preset": "jest-expo",
+    "transformIgnorePatterns": [
+      "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@unimodules/.*|unimodules|sentry-expo|native-base|react-native-svg)"
+    ],
+    "testEnvironment": "node",
+    "moduleFileExtensions": [
+      "ts",
+      "tsx",
+      "js",
+      "jsx",
+      "json",
+      "node"
+    ],
+    "moduleNameMapper": {
+      "^expo-sqlite$": "<rootDir>/__mocks__/expo-sqlite.js",
+      "^expo-asset$": "<rootDir>/__mocks__/expo-asset.js"
+    }
   },
   "private": true
 }
